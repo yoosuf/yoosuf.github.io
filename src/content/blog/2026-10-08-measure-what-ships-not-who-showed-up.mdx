@@ -1,0 +1,107 @@
+---
+title: "Measure What Ships, Not Who Showed Up"
+subTitle: "I've spent over a decade working from Colombo with teams on the other side of the planet. Every five-day office mandate is a gift to whoever is willing to measure output instead."
+author: Yoosuf Mohamed
+date: 2026-10-08 17:00:00
+permalink: /blog/measure-what-ships-not-who-showed-up
+published: true
+description: "Why rigid return-to-office mandates push out a company's best people, what the research on RTO and hybrid work actually shows, and why presence was always a proxy metric for the thing you really wanted."
+categories: ["Engineering", "Personal"]
+tags: ["Remote Work", "Leadership", "Management", "Future of Work", "Productivity"]
+---
+
+Another one went out this week. Some version of: *the magic of the office, collaboration happens in person, we're a family, and starting next quarter, five days a week.*
+
+I've read a lot of these now, and there's a pattern that took me too long to notice. They never contain a measurement. Not one number. They contain a location, and they contain the assumption that the location is the same thing as the outcome. Those are different things, and every study I can find says so.
+
+I'll die on this hill, but let me at least show you the numbers before I start swinging.
+
+## Where I'm standing, and why "presence" is a geography tax
+
+I'm based in Colombo, Sri Lanka. My collaborators and clients are in New York, London, Berlin, Sydney. I've worked this way for over a decade, mostly as the only person in my time zone, and I want to be upfront that this shapes my position.
+
+If my work required a desk in a specific building in a specific city, my career wouldn't exist. Not because I wouldn't move — I've built a life here, and there's a difference between choosing where to live and being allowed to — but because a presence requirement is a filter that measures visas, postcodes and the personal wealth required to relocate. None of those things are correlated with whether someone can design a system that survives Black Friday.
+
+I'm not anti-office. I'm anti-mandate. There's a version of this argument where I'm just defending a lifestyle I happen to enjoy, and I'd like to rule that out early, because the people making the mandates usually have a nice office and a short commute and are therefore making an argument about their own preferences too.
+
+## What people are actually refusing
+
+The framing that remote workers are "lazy" or "entitled" doesn't survive contact with what they're actually turning down. Five things, and each one has a real cost attached:
+
+- **Losing two hours a day in a car to sit in a room with headphones on.** I want to point out the comedy here, because it's load-bearing. The pitch is that collaboration happens in person. The reality of the modern open-plan office is a hundred people wearing noise-cancelling headphones in the same room so they can concentrate. If we measured the average office for actual synchronous collaboration, the commute would be financing a small percentage of the working day.
+
+- **Paying rent in a city they didn't choose, beside an office they didn't pick.** An office mandate is a location decision being quietly converted into a compensation decision. It sets a floor on your cost of living and hands the difference to a landlord. Nobody who writes these memos mentions it in those terms, but that's what a return-to-office mandate is for a lot of salaries: a cut, with the money going somewhere else.
+
+- **Asking permission to see a doctor at 11am.** This is the part that gets underestimated. It isn't about the appointment. It's about the standing assumption that your day belongs to someone else's calendar, and that your judgement about when to take an hour is subordinate to being visibly at a desk.
+
+- **Proving they're working by being visible.** Presence and output are not the same variable, and most people can now name a colleague who was excellent at visibility and mediocre at shipping. That's not a coincidence. When visibility is what's rewarded, visibility is what gets optimised.
+
+- **A manager watching a green dot on Slack.** The green dot measures that a laptop is open and connected to the internet. It does not measure that anything is correct, anything got simpler, anything got shipped, or that anyone will be woken up by it at three in the morning. It is a metric chosen because it is easy to collect, which is the worst reason to choose a metric.
+
+## What the evidence actually says, including the part that annoys me
+
+I'm going to give you the research in both directions, because the case isn't as one-sided as either camp pretends, and the honest version is more persuasive.
+
+The strongest finding against the mandate crowd comes from the University of Pittsburgh. Mark Ma and colleagues looked at 137 S&P 500 firms that brought in RTO mandates between June 2019 and January 2023, and used Glassdoor ratings and financial data to see what changed. Companies got **no improvement in financial performance or firm value**. And 99% of them — effectively all of them — saw a measurable drop in overall employee satisfaction. Ma's own framing is the one I'd put on a slide: the mandate functions as a scapegoat for firms that were already underperforming, and the people on the receiving end know it.
+
+The clearest positive result is a randomised controlled trial, which is rare in this field. Bloom, Han and Liang, published in *Nature* in 2024, randomised 1,612 employees at Trip.com into hybrid (three days in the office, two at home) versus five days in the office, and followed them for two years. The results: quit rates **fell by a third** (7.2% to 4.8%), job satisfaction rose, and null-equivalence tests found **no detectable difference in performance grades or promotions**. Managers in the trial had predicted a 2.6% productivity *loss* from hybrid; by the end they reported a 1.0% *gain*. The document says the office is load-bearing. The evidence says the schedule was.
+
+And now the part that cuts the other way, because it's real: Microsoft's large study on firm-wide remote work, in *Nature Human Behaviour*, found that fully remote setups made collaboration networks more siloed and more static — fewer bridges across teams, more time inside your own group. I don't think that's an argument for a mandate, but it is an argument against pretending distributed work is free. Coordination costs something. You pay them either way; the mandate just picks a payment you can't measure.
+
+## A badge swipe is a proxy metric, and it's a bad one
+
+Here's the whole thing in one diagram.
+
+```mermaid
+flowchart TD
+    A["'Five days in the office'"] --> B["What it measures:<br/>badge swipes, seats filled,<br/>hours visible, green dots"]
+    B --> C{"Is that the thing<br/>you actually wanted?"}
+    C -->|No| D["What you wanted:<br/>things that shipped,<br/>decisions made well,<br/>incidents that didn't happen"]
+    D --> E["Weak proxy at best,<br/>through proximity effects.<br/>Zero at worst — and it<br/>can be gamed in a week."]
+    E --> F["So the mandate measures<br/>compliance with the proxy,<br/>and calls it culture."]
+```
+
+Any engineer reading this has already met this pattern. It's the difference between a metric and the thing it stands in for. Lines of code. Story points. Test coverage as a number rather than as a practice. When you optimise a proxy, you get the proxy. A badge swipe is a proxy that measures the cheapest possible thing — a body, at a desk — and it's the one proxy you're least allowed to question, because questioning it is treated as questioning your commitment.
+
+If your honest answer to "how do I know they're working if I can't see them?" is *I don't*, that's not a statement about remote work. It's a statement that you don't have an engineering measurement practice, and you're using the office as a substitute for one. I wrote [the argument for written diff justifications](/blog/how-to-enjoy-programming-in-the-llm-era/) recently for a different reason — making people explain their own code — and the side effect is the same: a team that writes down what it shipped and why doesn't need a badge reader to know whether it's working.
+
+## What actually predicts output
+
+None of this is exotic. Every organisation already knows the answer and mostly chooses to ignore it because the alternative is uncomfortable: your managers have to read things and make judgement calls.
+
+- **Written artefacts.** Design docs, diffs with justifications, incident reviews, decision logs. The office doesn't produce these. Disciplined teams do, in whatever building.
+- **Small, observable units of delivery.** Work sliced so that "did this ship, did it hold" is answerable without asking anyone's opinion.
+- **Instrumentation over observation.** Production data, error budgets, deploy frequency, mean time to recovery. A system that tells you the truth is worth more than a floor you can walk.
+- **Async by default, synchronous by intention.** Meetings become something you schedule for a reason rather than because everyone happened to be in the same building. A distributed team's forced async is often the thing that finally kills the status meeting nobody needed.
+
+Where physical presence genuinely helps — onboarding, hard ambiguous design work, the early weeks of a new team — is a scheduling decision. Fly people in. Run the workshop. Spend the budget deliberately, on the two weeks a quarter where proximity actually buys something. That's the office earning its purpose instead of being the default tax on everyone's day.
+
+## The part where I'm not neutral
+
+I should name my own interest in this, because I've noticed I'm the beneficiary of exactly the thing I'm arguing for.
+
+Every mandate I watch from a distance is followed, within a quarter or two, by messages from people at that company. Not angry posts — quiet ones. Engineers who were good there, who are now updating a CV for the first time in five years, who want to know whether anyone will hire someone who lives where they live. Sometimes the message is from a manager who was asked to deliver the news and didn't enjoy it.
+
+Their employer just paid to sort its staff by willingness to commute, and the filter it used is uncorrelated with engineering ability. From where I sit, that's not a culture strategy. It's an unforced transfer of talent to whoever is paying attention, and it's expensive — Trip.com put the cost of replacing one departing employee at around twenty thousand dollars in recruitment and training alone, before you count the months of lost context.
+
+So I'm not going to pretend I'm upset about it. I'd rather build teams that measure what ships. You can keep fighting this one.
+
+## The honest part
+
+I'd be doing the thing I criticise if I left out everything that complicates my position.
+
+- **Early-career engineers genuinely benefit from proximity.** There's real evidence that juniors learn faster sitting next to someone working through a hard problem, and a fully-remote setup can quietly starve them of it. Any distributed company that doesn't engineer deliberate apprenticeship is trading away its own future senior staff, and it won't show up in the metrics for five years.
+- **In the Trip.com trial, managers got no retention benefit at all.** Quit rates fell for non-managers, women and long commuters; the people doing the coordinating kept leaving. If your managers are the ones you most need to keep, hybrid isn't the whole answer.
+- **Time zones are genuinely unfair.** Working from Colombo means a real cost most remote advocates gloss over: the London team gets the full overlap day, and I get the 9pm call. Remote solves geography for the employer and often leaves the individual to absorb the difference.
+- **Not everyone has a good home office,** and the assumption that remote is freedom glosses over the people for whom the office was the quiet, warm, reliable place to work.
+- **And the office isn't worthless — a mandate is.** Proximity has real value for specific work at specific times. Attendance as the goal is how that value gets destroyed: you end up with all the cost of the building and none of the benefits, because people are there in body and on Slack.
+
+## Where this lands
+
+I've been on both sides of this as a person and as someone who has hired. The pattern I trust is boring: teams that write things down and measure what ships do well, and teams that measure attendance have usually given up on the harder question of what they're actually getting for the money.
+
+Presence was always a proxy. It was a reasonable one when a Gerrit review and a whiteboard were the only channels you had, and it stopped being reasonable about the same time your CI started telling you more about your code than your stand-up did.
+
+So: keep the office for what it's genuinely good at, and pay for it deliberately. Measure the work. Let the people who are excellent at the work choose where to live. You can keep fighting this one — I'll be over here, building with the people you lose.
+
+— Yoosuf

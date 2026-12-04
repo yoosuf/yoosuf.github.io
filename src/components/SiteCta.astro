@@ -1,28 +1,33 @@
 ---
 import * as stylex from '@stylexjs/stylex'
+import { SITE } from '../config'
 import { homeStyles } from './ui/home.stylex'
 import { buttons } from './ui/primitives'
 ---
 
 <section {...stylex.attrs(homeStyles.ctaBand)} aria-labelledby="site-cta-heading">
+  <p {...stylex.attrs(homeStyles.ctaEyebrow)}>Start a project</p>
   <h2 id="site-cta-heading" {...stylex.attrs(homeStyles.ctaHeading)}>
-    Let's build something that scales.
+    Have an idea worth building?
   </h2>
   <p {...stylex.attrs(homeStyles.ctaBody)}>
-    Planning an AI product, automating a workflow, or taking a platform to production?
-    I'd love to hear what you're building.
+    Whether you need an AI product, a platform audit, or a reliable engineering partner,
+    tell me what you're working on. I'll respond with the best next step.
   </p>
   <div {...stylex.attrs(homeStyles.ctaActions)}>
     <a
-      href="https://cal.com/yoosuf"
+      href={SITE.bookingUrl}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       {...stylex.attrs(buttons.primary)}
     >
-      Book a call
+      Book a 30-min call
     </a>
     <a href="/contact/" {...stylex.attrs(buttons.secondary)}>
-      Contact me
+      Send an inquiry
     </a>
   </div>
+  <p {...stylex.attrs(homeStyles.ctaNote)}>
+    Prefer email? <a href={`mailto:${SITE.email}`} {...stylex.attrs(homeStyles.ctaNoteLink)}>{SITE.email}</a>
+  </p>
 </section>

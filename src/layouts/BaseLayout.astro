@@ -40,6 +40,7 @@ export interface Props {
   jsonLd?: object[]
   article?: ArticleMeta
   noIndex?: boolean
+  showCta?: boolean
 }
 
 const {
@@ -58,6 +59,7 @@ const {
   jsonLd = [],
   article,
   noIndex = false,
+  showCta = true,
 } = Astro.props
 
 // `metaTitle` wins when a page needs a shorter search/social title than its
@@ -867,9 +869,11 @@ const mainAttrs = stylex.attrs(shellStyles.main)
 
     <main id="site-main" {...mainAttrs} tabindex="-1">
       <slot />
-      <div {...stylex.attrs(pageStyles.container)}>
-        <SiteCta />
-      </div>
+      {showCta && (
+        <div {...stylex.attrs(pageStyles.container)}>
+          <SiteCta />
+        </div>
+      )}
     </main>
 
     <Footer />

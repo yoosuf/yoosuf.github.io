@@ -287,26 +287,37 @@ export const homeStyles = stylex.create({
 
   /* CTA band */
   ctaBand: {
-    backgroundColor: colors.wash,
+    backgroundColor: colors.washSoft,
     borderColor: colors.border,
     borderRadius: '1.25rem',
     borderStyle: 'solid',
     borderWidth: 1,
     marginBlockEnd: { default: space['10'], '@media (min-width: 40rem)': space['14'] },
     marginBlockStart: 0,
-    paddingBlock: { default: space['14'], '@media (min-width: 40rem)': space['20'] },
-    paddingInline: { default: space['6'], '@media (min-width: 40rem)': space['12'] },
+    overflow: 'hidden',
+    paddingBlock: { default: space['10'], '@media (min-width: 40rem)': space['14'] },
+    paddingInline: { default: space['6'], '@media (min-width: 40rem)': space['10'] },
     position: 'relative',
-    textAlign: 'center',
+  },
+
+  ctaEyebrow: {
+    color: colors.accent,
+    fontSize: '0.75rem',
+    fontWeight: weights.semibold,
+    letterSpacing: letterSpacing.wide,
+    marginBlock: 0,
+    textTransform: 'uppercase',
   },
 
   ctaHeading: {
     color: colors.text,
-    fontSize: { default: '1.6rem', '@media (min-width: 40rem)': typeScale['2xl'] },
+    fontSize: { default: '1.75rem', '@media (min-width: 40rem)': '2.25rem' },
     fontWeight: weights.semibold,
-    letterSpacing: '-0.02em',
+    letterSpacing: '-0.03em',
     lineHeight: lineHeights.snug,
-    marginBlock: 0,
+    marginBlockEnd: 0,
+    marginBlockStart: space['3'],
+    maxWidth: '18ch',
     textWrap: 'balance',
   },
 
@@ -315,18 +326,35 @@ export const homeStyles = stylex.create({
     fontSize: '1rem',
     lineHeight: lineHeights.relaxed,
     marginBlockEnd: 0,
-    marginBlockStart: '0.75rem',
-    marginInlineEnd: 'auto',
-    marginInlineStart: 'auto',
-    maxWidth: '36rem',
+    marginBlockStart: space['4'],
+    maxWidth: '38rem',
     textWrap: 'pretty',
   },
 
   ctaActions: {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '0.75rem 1.5rem',
-    justifyContent: 'center',
+    gap: '0.75rem 1rem',
     marginBlockStart: space['8'],
+  },
+
+  ctaNote: {
+    color: colors.textDim,
+    fontSize: '0.875rem',
+    lineHeight: lineHeights.relaxed,
+    marginBlockEnd: 0,
+    marginBlockStart: space['4'],
+  },
+
+  ctaNoteLink: {
+    color: colors.text,
+    textDecorationColor: colors.borderStrong,
+    textDecorationLine: 'underline',
+    textDecorationThickness: 1,
+    textUnderlineOffset: 3,
+    ':hover': {
+      color: colors.accent,
+      textDecorationColor: colors.accent,
+    },
   },
 })

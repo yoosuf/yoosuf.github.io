@@ -23,6 +23,7 @@ interface Props {
   mainEntity?: string
   jsonLd?: object[]
   type?: 'website' | 'article' | 'profile' | 'softwareApplication'
+  showCta?: boolean
 }
 
 const {
@@ -34,6 +35,7 @@ const {
   mainEntity,
   jsonLd = [],
   type = 'website',
+  showCta = true,
 } = Astro.props
 const proseAttrs = stylex.attrs(shellStyles.prose)
 const pageUrl = new URL(canonical, SITE.url).href
@@ -49,6 +51,7 @@ const breadcrumbId = `${pageUrl}#breadcrumb`
   breadcrumb={breadcrumbId}
   type={type}
   jsonLd={jsonLd}
+  showCta={showCta}
 >
   <article {...stylex.attrs(pageStyles.page, pageStyles.container)}>
       <Breadcrumbs id={breadcrumbId} items={[{ label: title }]} baseUrl={SITE.url} />

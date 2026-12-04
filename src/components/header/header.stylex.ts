@@ -78,6 +78,24 @@ export const headerStyles = stylex.create({
     textUnderlineOffset: 4,
   },
 
+  desktopCta: {
+    alignItems: 'center',
+    backgroundColor: colors.accent,
+    borderRadius: radii.lg,
+    color: colors.onAccent,
+    display: 'inline-flex',
+    fontSize: '0.875rem',
+    fontWeight: weights.semibold,
+    paddingBlock: '0.5rem',
+    paddingInline: '1rem',
+    textDecorationLine: 'none',
+    transitionDuration: '0.15s',
+    transitionProperty: 'background-color',
+    ':hover': {
+      backgroundColor: colors.accentStrong,
+    },
+  },
+
   iconBtn: {
     alignItems: 'center',
     borderRadius: radii.md,
@@ -155,6 +173,30 @@ export const headerStyles = stylex.create({
 
   menuLinkActive: {
     color: colors.accent,
+  },
+
+  menuCtaItem: {
+    marginBlockStart: space['4'],
+  },
+
+  menuCta: {
+    alignItems: 'center',
+    backgroundColor: colors.accent,
+    borderRadius: radii.lg,
+    color: colors.onAccent,
+    display: 'inline-flex',
+    fontSize: '1rem',
+    fontWeight: weights.semibold,
+    justifyContent: 'center',
+    minHeight: '3rem',
+    paddingBlock: '0.75rem',
+    paddingInline: '1.5rem',
+    textDecorationLine: 'none',
+    transitionDuration: '0.15s',
+    transitionProperty: 'background-color',
+    ':hover': {
+      backgroundColor: colors.accentStrong,
+    },
   },
 
   overlayCaption: {

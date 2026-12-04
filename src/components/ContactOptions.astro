@@ -1,0 +1,76 @@
+---
+import * as stylex from '@stylexjs/stylex'
+import { SITE } from '../config'
+import { contactStyles } from './ui/contact.stylex'
+
+const options = [
+  {
+    eyebrow: 'Best for new projects',
+    title: 'Book a 30-minute call',
+    body: 'A focused conversation to understand your goals, constraints, and the fastest sensible next step.',
+    href: SITE.bookingUrl,
+    label: 'Book a call',
+    external: true,
+    note: 'Free, no commitment.',
+  },
+  {
+    eyebrow: 'Prefer writing first',
+    title: 'Send project details by email',
+    body: 'Share what you’re building, your timeline, and where you need help. I’ll reply with a clear recommendation.',
+    href: `mailto:${SITE.email}?subject=${encodeURIComponent('Project inquiry')}`,
+    label: 'Email Yoosuf',
+    external: false,
+    note: SITE.email,
+  },
+] as const
+
+const expectations = [
+  'What you’re building and why now',
+  'Where AI, architecture, or delivery is blocked',
+  'A practical next step: scope, audit, or build plan',
+]
+---
+
+<section aria-label="Contact options" {...stylex.attrs(contactStyles.wrap)}>
+  <div {...stylex.attrs(contactStyles.grid)}>
+    {options.map((option) => (
+      <article {...stylex.attrs(contactStyles.card, option.external && contactStyles.cardPrimary)}>
+        <p {...stylex.attrs(contactStyles.eyebrow)}>{option.eyebrow}</p>
+        <h2 {...stylex.attrs(contactStyles.title)}>{option.title}</h2>
+        <p {...stylex.attrs(contactStyles.body)}>{option.body}</p>
+        <a
+          href={option.href}
+          target={option.external ? '_blank' : undefined}
+          rel={option.external ? 'noopener noreferrer' : undefined}
+          {...stylex.attrs(contactStyles.action, option.external ? contactStyles.actionPrimary : contactStyles.actionSecondary)}
+        >
+          {option.label}
+        </a>
+        <p {...stylex.attrs(contactStyles.note)}>{option.note}</p>
+      </article>
+    ))}
+  </div>
+
+  <div {...stylex.attrs(contactStyles.details)}>
+    <div {...stylex.attrs(contactStyles.detailBlock)}>
+      <h2 {...stylex.attrs(contactStyles.detailHeading)}>What to include</h2>
+      <ul {...stylex.attrs(contactStyles.list)}>
+        {expectations.map((item) => (
+          <li {...stylex.attrs(contactStyles.listItem)}>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div {...stylex.attrs(contactStyles.detailBlock)}>
+      <h2 {...stylex.attrs(contactStyles.detailHeading)}>Elsewhere</h2>
+      <p {...stylex.attrs(contactStyles.detailText)}>
+        You can also find me on
+        {' '}<a href="https://www.linkedin.com/in/yoosufm" target="_blank" rel="noopener noreferrer" {...stylex.attrs(contactStyles.link)}>LinkedIn</a>,
+        {' '}<a href="https://github.com/yoosuf" target="_blank" rel="noopener noreferrer" {...stylex.attrs(contactStyles.link)}>GitHub</a>,
+        and {' '}<a href="https://twitter.com/aitchdei" target="_blank" rel="noopener noreferrer" {...stylex.attrs(contactStyles.link)}>X</a>.
+      </p>
+      <p {...stylex.attrs(contactStyles.detailText)}>
+        Not sure where to start? See <a href="/services/" {...stylex.attrs(contactStyles.link)}>services and engagement models</a>.
+      </p>
+    </div>
+  </div>
+</section>

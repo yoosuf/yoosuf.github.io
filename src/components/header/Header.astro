@@ -34,6 +34,16 @@ function isActive(href: string, path: string): boolean {
             </a>
           </li>
         ))}
+        <li>
+          <a
+            href={SITE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...stylex.attrs(headerStyles.desktopCta)}
+          >
+            Book a call
+          </a>
+        </li>
       </ul>
     </nav>
 
@@ -119,6 +129,16 @@ function isActive(href: string, path: string): boolean {
             </a>
           </li>
         ))}
+        <li data-menu-link {...stylex.attrs(headerStyles.menuLinkItem, headerStyles.menuCtaItem)}>
+          <a
+            href={SITE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...stylex.attrs(headerStyles.menuCta)}
+          >
+            Book a call
+          </a>
+        </li>
       </ul>
     </nav>
 

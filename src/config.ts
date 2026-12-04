@@ -5,6 +5,7 @@ export const SITE = {
   title: 'Yoosuf Mohamed',
   author: 'Yoosuf Mohamed',
   email: 'mayoosuf@gmail.com',
+  bookingUrl: 'https://cal.com/yoosuf',
   description:
     'Systems Architect and AI engineer helping startups and enterprises build reliable AI automation, LLM/RAG products, and scalable software.',
   lang: 'en',
@@ -41,7 +42,7 @@ export const FOOTER_LINKS = {
   // Direct ways to reach Yoosuf, kept apart from the social profiles: one is a
   // booking link and one is a real address, and neither is a "profile".
   contact: [
-    { label: 'Schedule a call', href: 'https://cal.com/yoosuf', rel: 'noopener noreferrer', opensNewTab: true },
+    { label: 'Book a call', href: SITE.bookingUrl, rel: 'noopener noreferrer', opensNewTab: true },
     { label: 'Email', href: `mailto:${SITE.email}`, rel: 'me' },
   ],
   social: [

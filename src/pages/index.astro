@@ -67,15 +67,15 @@ const recent = posts.slice(0, 5)
 
         <div {...stylex.attrs(homeStyles.heroActions)}>
           <a
-            href="https://cal.com/yoosuf"
+            href={SITE.bookingUrl}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             {...stylex.attrs(buttons.primary)}
           >
-            Book a call
+            Book a 30-min call
           </a>
-          <a href="/services/" {...stylex.attrs(buttons.secondary)}>
-            Explore services
+          <a href="/contact/" {...stylex.attrs(buttons.secondary)}>
+            Send an inquiry
           </a>
         </div>
       </section>

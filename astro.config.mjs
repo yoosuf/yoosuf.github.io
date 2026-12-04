@@ -82,6 +82,21 @@ export default defineConfig({
       // bundle is intentionally isolated from the initial graph and is just
       // above Vite's generic 500 kB warning threshold.
       chunkSizeWarningLimit: 700,
+      // Minify generated CSS; keep the same modern targets so light-dark()
+      // tokens survive the Lightning CSS pass (see stylexVite below).
+      cssMinify: 'lightningcss',
+    },
+    css: {
+      transformer: 'lightningcss',
+      lightningcss: {
+        targets: {
+          chrome: 123 << 16,
+          edge: 123 << 16,
+          firefox: 120 << 16,
+          safari: (17 << 16) | (5 << 8),
+          ios_saf: (17 << 16) | (5 << 8),
+        },
+      },
     },
     plugins: [
       // StyleX compiles inline and extracted rules and inlines the result.
@@ -93,6 +108,7 @@ export default defineConfig({
         // modern targets so light-dark() survives and resolves via the
         // color-scheme declared on the document root.
         lightningcssOptions: {
+          minify: true,
           targets: {
             chrome: 123 << 16,
             edge: 123 << 16,

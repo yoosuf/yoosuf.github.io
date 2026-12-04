@@ -244,7 +244,7 @@ export function scheduleMermaidRender(): void {
         }
       ).requestIdleCallback(() => render(), { timeout: 2000 })
     } else {
-      timeoutId = window.setTimeout(render, 1200)
+      timeoutId = globalThis.setTimeout(render, 1200) as unknown as number
     }
   }
 

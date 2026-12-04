@@ -1,0 +1,94 @@
+---
+title: "Stop Hiring People Just to Write Code"
+subTitle: "Coding is getting cheaper. The ability to understand a system, challenge a requirement, and make a good call under uncertainty is getting more expensive."
+author: Yoosuf Mohamed
+date: 2026-11-27 08:00:00
+permalink: /blog/stop-hiring-people-just-write-code
+published: true
+description: "Why AI-assisted development makes systems thinking more valuable than raw coding output, and how hiring, mentoring, and engineering roles need to change with it."
+categories: ["AI & Tech", "Engineering"]
+tags: ["AI", "Hiring", "Software Engineering", "Systems Thinking", "Career"]
+---
+
+For years, a lot of companies measured software engineers by how quickly they could turn a requirement into code.
+
+How many languages do you know? How fast can you ship a feature? Can you solve a tricky algorithm on a whiteboard while someone watches you sweat?
+
+I understand why that became the default. When writing code was the slow part, code output looked like the job.
+
+Then LLMs got good enough to change the shape of the work.
+
+Today, an AI agent can draft an API, generate tests, scaffold infrastructure, refactor a module, and produce a decent-looking implementation before your coffee gets cold. Sometimes it's useful. Sometimes it's confidently wrong. Most of the time, it's fast.
+
+That leaves an uncomfortable question hanging over every hiring process I've seen lately: if everyone can generate code, what makes a great software engineer different?
+
+My answer is systems thinking.
+
+## The bottleneck moved
+
+Imagine you give an AI agent a simple requirement: "build a payment processing system."
+
+You'll probably get controllers, services, database migrations, tests, maybe a nice README. It will look productive. You'll feel productive. Everyone in the demo will nod.
+
+Now the real questions show up:
+
+- What happens when a payment succeeds but the network drops before the client gets the response?
+- How do we stop a customer from being charged twice?
+- What happens when the payment gateway is down for twenty minutes on a Friday evening?
+- Where do transactional boundaries live?
+- How do we catch fraud without making legitimate customers miserable?
+- Who gets paged when the ledger and the payment provider disagree?
+
+Those aren't syntax problems. They're systems problems. A thousand lines of clean-looking code can't rescue a bad mental model of the system.
+
+## AI is an amplifier, not a judgment replacement
+
+Give AI a clear problem, good boundaries, strong constraints, and an engineer who knows what "correct" looks like, and it's a force multiplier. I've seen it save hours of boring work.
+
+Give it vague requirements, a fuzzy architecture, and nobody willing to challenge the output, and it becomes a technical debt factory with excellent typing speed.
+
+We used to say a bad system could take six months to build. With AI, a team can build the same bad system in six days. That's not progress. That's just faster regret.
+
+The scary part isn't that AI writes code. The scary part is that bad decisions now have a shorter path to production.
+
+## The job was never just "write code"
+
+A lot of organisations treated developers like human code generators. Product wrote tickets, architects made decisions, developers translated tickets into pull requests, QA found problems later. It worked well enough when implementation was expensive.
+
+That model is getting old.
+
+The value moves upstream. I want engineers who challenge the requirement, not just accept it. Engineers who can ask why we're building something before they ask how. Engineers who can look at a generated microservices diagram and say, "this should probably be a modular monolith for the next year."
+
+An LLM can generate a caching layer. A systems thinker asks whether we need caching, what consistency we're willing to trade, and how we'll know when the cache is lying.
+
+An LLM can generate a hundred tests. A systems thinker asks which failure would actually hurt the business.
+
+## What I'm looking for when I hire
+
+I still care about coding fundamentals. You can't review, debug, or challenge AI-generated code if you don't understand software. But I care less about whether someone has memorised every pattern in a framework and more about how they think.
+
+When I talk to engineers now, I want to hear them ask questions like:
+
+- What assumption here is most likely to be wrong?
+- What happens at the edges, not just on the happy path?
+- What's the simplest thing that solves the real problem?
+- What's the cost of being wrong?
+- How will we know this is working in production?
+
+A strong candidate doesn't just produce an answer. They make the problem clearer.
+
+I also think we need to be careful with junior engineers. If we let them use AI as a vending machine for code, we'll create people who can produce software but can't explain it. AI should speed up learning, not replace the struggle that builds understanding. Juniors still need to learn databases, networking, concurrency, security, and design. They just need to be exposed to business context and architectural decisions earlier than my generation was.
+
+## The interview has to change too
+
+If your interview process still mostly tests whether someone can invert a binary tree on a whiteboard, you're measuring a skill that's becoming less scarce.
+
+I'd rather give candidates a messy problem. Something with missing requirements, a risky dependency, an annoying business constraint, and a couple of ways to be wrong. Then I want to see how they reason. Do they spot the failure modes? Do they ask good questions? Do they know when to keep it simple?
+
+Coding still matters. But coding is no longer the whole signal.
+
+The future I want to work in is pretty simple: humans set intent, boundaries, and accountability; AI helps with the grunt work; engineers spend more time thinking clearly about systems. That's a better use of a good brain than grinding out boilerplate.
+
+If AI can handle more of the routine implementation, we should stop hiring people as if their main job is typing. Hire people who can think, challenge, design, and own outcomes. The code is getting cheaper. Good judgment isn't.
+
+*This post was originally published as an edition of my LinkedIn newsletter, [Shoutout from Yoosuf](https://www.linkedin.com/newsletters/shoutout-from-yoosuf-7041565386697318400/).*

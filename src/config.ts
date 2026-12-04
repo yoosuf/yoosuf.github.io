@@ -75,34 +75,84 @@ export const PERSON_JSON_LD = {
   '@type': 'Person',
   '@id': `${SITE.url}/#person`,
   name: 'Yoosuf Mohamed',
+  givenName: 'Yoosuf',
+  familyName: 'Mohamed',
   alternateName: ['Yoosuf Mo', 'Yoosuf', 'aitchdei'],
   url: SITE.url,
-  mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}/#about` },
-  image: `${SITE.url}/assets/images/yoosuf.jpg`,
+  mainEntityOfPage: { '@type': 'ProfilePage', '@id': `${SITE.url}/yoosuf/#webpage` },
+  image: {
+    '@type': 'ImageObject',
+    '@id': `${SITE.url}/#person-image`,
+    url: `${SITE.url}/assets/images/yoosuf.jpg`,
+    contentUrl: `${SITE.url}/assets/images/yoosuf.jpg`,
+    caption: 'Yoosuf Mohamed, systems architect and AI engineer',
+  },
   jobTitle: ['Systems Architect', 'AI Engineer', 'Software Architect', 'Technical Consultant'],
   description:
     'Yoosuf Mohamed, also known as Yoosuf Mo and aitchdei, is a systems architect, AI engineer, software architect, and technical consultant helping startups and enterprises build AI automation, LLM/RAG systems, SaaS platforms, and AI-first products.',
   knowsAbout: [
-    'Yoosuf Mohamed', 'Yoosuf Mo', 'AI Automation', 'AI Agents', 'LLM', 'RAG',
-    'Retrieval-Augmented Generation', 'Software Architecture', 'Systems Architecture',
-    'SaaS Architecture', 'Technical Leadership', 'Go', 'Elixir', 'FastAPI', 'Node.js',
-    'NestJS', 'Next.js', 'React', 'Flutter', 'AWS', 'Elasticsearch', 'Redis', 'GraphQL',
+    'AI Automation',
+    'AI Agents',
+    'Large Language Models',
+    'Retrieval-Augmented Generation',
+    'Software Architecture',
+    'Systems Architecture',
+    'SaaS Architecture',
+    'Technical Leadership',
+    'Rust',
+    'Go',
+    'Elixir',
+    'FastAPI',
+    'Node.js',
+    'NestJS',
+    'Next.js',
+    'React',
+    'Flutter',
+    'AWS',
+    'Elasticsearch',
+    'Redis',
+    'GraphQL',
   ],
+  knowsLanguage: ['en'],
   hasOccupation: {
     '@type': 'Occupation',
     name: 'Systems Architect',
     occupationalCategory: 'Software architecture and AI engineering',
+    description:
+      'Designs and builds AI automation, LLM/RAG systems, SaaS platforms, and scalable software products.',
     skills:
       'AI automation, LLM applications, RAG systems, SaaS architecture, backend engineering, full-stack product development, technical leadership',
   },
   worksFor: { '@id': `${SITE.url}/#organization` },
-  homeLocation: { '@type': 'Place', name: 'Colombo, Sri Lanka' },
-  subjectOf: [
-    { '@type': 'WebPage', name: 'About Yoosuf Mohamed', url: `${SITE.url}/about/` },
-    { '@type': 'WebPage', name: 'Services by Yoosuf Mohamed', url: `${SITE.url}/services/` },
-    { '@type': 'SoftwareApplication', name: 'Postwire', url: `${SITE.url}/postwire/` },
+  homeLocation: {
+    '@type': 'City',
+    name: 'Colombo',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Colombo',
+      addressCountry: 'LK',
+    },
+  },
+  workLocation: {
+    '@type': 'Place',
+    name: 'Remote / Worldwide',
+  },
+  email: `mailto:${SITE.email}`,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: SITE.email,
+      url: `${SITE.url}/contact/`,
+      availableLanguage: ['en'],
+    },
   ],
-  sameAs: [...SOCIAL_PROFILES],
+  subjectOf: [
+    { '@type': 'AboutPage', '@id': `${SITE.url}/about/#webpage`, name: 'About Yoosuf Mohamed', url: `${SITE.url}/about/` },
+    { '@type': 'WebPage', '@id': `${SITE.url}/services/#webpage`, name: 'Services by Yoosuf Mohamed', url: `${SITE.url}/services/` },
+    { '@type': 'SoftwareApplication', '@id': `${SITE.url}/postwire/#software`, name: 'Postwire', url: `${SITE.url}/postwire/` },
+  ],
+  sameAs: [...SOCIAL_PROFILES, `${SITE.url}/yoosuf/`],
 }
 
 /** The studio the site is published under, kept separate from the person who
@@ -112,10 +162,13 @@ export const PERSON_JSON_LD = {
  *  two are resolved as distinct entities here and cross-linked by `@id`. */
 export const ORG_JSON_LD = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE.url}/#organization`,
   name: 'Crew Digital',
-  description: 'Product studio where Yoosuf Mohamed works as a Systems Architect, and the publisher of yoosuf.me.',
+  url: SITE.url,
+  description:
+    'Product studio where Yoosuf Mohamed works as a Systems Architect, and the publisher of yoosuf.me.',
+  image: new URL(SITE.socialImage, SITE.url).href,
   logo: {
     '@type': 'ImageObject',
     '@id': `${SITE.url}/#organization-logo`,
@@ -125,6 +178,19 @@ export const ORG_JSON_LD = {
   },
   founder: { '@id': `${SITE.url}/#person` },
   member: { '@id': `${SITE.url}/#person` },
+  email: SITE.email,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: SITE.email,
+      url: `${SITE.url}/contact/`,
+      availableLanguage: ['en'],
+    },
+  ],
+  areaServed: 'Worldwide',
+  knowsAbout: PERSON_JSON_LD.knowsAbout,
+  sameAs: [...SOCIAL_PROFILES],
 }
 
 /** Site-wide WebSite node with publisher reference. Emitted on every page. */

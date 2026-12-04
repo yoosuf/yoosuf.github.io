@@ -98,11 +98,21 @@ const webPageJsonLd = {
     : {}),
 }
 
+const imageType =
+  imageUrl.endsWith('.png')
+    ? 'image/png'
+    : imageUrl.endsWith('.webp')
+      ? 'image/webp'
+      : imageUrl.endsWith('.svg')
+        ? 'image/svg+xml'
+        : 'image/jpeg'
+
 const og = {
   title: pageTitle,
   type,
   url: pageUrl,
   image: imageUrl,
+  imageType,
   imageWidth: '1200',
   imageHeight: '630',
   siteName: SITE.title,
@@ -115,7 +125,7 @@ const mainAttrs = stylex.attrs(shellStyles.main)
 <html {...stylex.attrs(shellStyles.html)} lang={SITE.lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -124,9 +134,22 @@ const mainAttrs = stylex.attrs(shellStyles.main)
     {noIndex ? (
       <meta name="robots" content="noindex, nofollow, noarchive" />
     ) : (
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      />
     )}
     <meta name="author" content={SITE.author} />
+    <meta name="creator" content={SITE.author} />
+    <meta name="publisher" content={SITE.title} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="application-name" content={SITE.title} />
+    <meta name="apple-mobile-web-app-title" content={SITE.title} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="author" href={`${SITE.url}/about/`} />
     {SOCIAL_PROFILES.map((href) => <link rel="me" href={href} />)}
 
@@ -134,6 +157,7 @@ const mainAttrs = stylex.attrs(shellStyles.main)
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/assets/images/favicon.svg" color="#2563eb" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e0e" />
@@ -143,6 +167,7 @@ const mainAttrs = stylex.attrs(shellStyles.main)
         decide what to fetch; `llms-full.txt` is every post as plain text. */}
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="alternate" type="text/plain" title="llms-full.txt" href="/llms-full.txt" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
 
     {import.meta.env.DEV && (
       <>
@@ -743,6 +768,8 @@ const mainAttrs = stylex.attrs(shellStyles.main)
     <meta property="og:url" content={og.url} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={og.image} />
+    <meta property="og:image:secure_url" content={og.image} />
+    <meta property="og:image:type" content={og.imageType} />
     <meta property="og:image:width" content={og.imageWidth} />
     <meta property="og:image:height" content={og.imageHeight} />
     <meta property="og:image:alt" content={imageAlt} />
@@ -754,6 +781,7 @@ const mainAttrs = stylex.attrs(shellStyles.main)
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og.image} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:url" content={og.url} />
     <meta name="twitter:domain" content="yoosuf.me" />
     <meta name="twitter:site" content="@aitchdei" />
     <meta name="twitter:creator" content="@aitchdei" />
@@ -766,6 +794,14 @@ const mainAttrs = stylex.attrs(shellStyles.main)
         <meta property="article:author" content={`${SITE.url}/about/`} />
         {article.section && <meta property="article:section" content={article.section} />}
         {article.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+      </>
+    )}
+
+    {type === 'profile' && (
+      <>
+        <meta property="profile:first_name" content="Yoosuf" />
+        <meta property="profile:last_name" content="Mohamed" />
+        <meta property="profile:username" content="yoosuf" />
       </>
     )}
 

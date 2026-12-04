@@ -38,10 +38,13 @@ export async function getStaticPaths() {
 
   // Each page gets the schema type that actually describes it, and points at
   // the entity it is about so the person/site graph stays connected.
-  const pageTypes: Record<string, { pageType?: PageType; mainEntity?: string }> = {
+  const pageTypes: Record<
+    string,
+    { pageType?: PageType; mainEntity?: string; type?: 'website' | 'article' | 'profile' | 'softwareApplication' }
+  > = {
     '/about/': { pageType: 'AboutPage', mainEntity: SCHEMA_IDS.person },
     '/contact/': { pageType: 'ContactPage', mainEntity: SCHEMA_IDS.person },
-    '/yoosuf/': { pageType: 'ProfilePage', mainEntity: SCHEMA_IDS.person },
+    '/yoosuf/': { pageType: 'ProfilePage', mainEntity: SCHEMA_IDS.person, type: 'profile' },
   }
 
   const entries = await getCollection('pages')
@@ -56,6 +59,7 @@ export async function getStaticPaths() {
         metaTitle: metaTitles[permalink] ?? null,
         pageType: types.pageType ?? ('WebPage' as PageType),
         mainEntity: types.mainEntity ?? null,
+        type: types.type ?? 'website',
         jsonLd: [],
       },
     }
@@ -67,10 +71,11 @@ interface Props {
   metaTitle: string | null
   pageType: PageType
   mainEntity: string | null
+  type: 'website' | 'article' | 'profile' | 'softwareApplication'
   jsonLd: object[]
 }
 
-const { entry, metaTitle, pageType, mainEntity, jsonLd } = Astro.props
+const { entry, metaTitle, pageType, mainEntity, type, jsonLd } = Astro.props
 const { Content } = await render(entry)
 const { title, description, permalink } = entry.data
 const markdownComponents = {
@@ -88,6 +93,7 @@ const markdownComponents = {
   canonical={permalink}
   pageType={pageType}
   mainEntity={mainEntity ?? undefined}
+  type={type}
   jsonLd={jsonLd}
 >
   <Content components={markdownComponents} />

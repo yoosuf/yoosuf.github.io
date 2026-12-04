@@ -1,12 +1,17 @@
 {
+  "id": "/",
   "name": "Yoosuf Mohamed — Systems Architect",
   "short_name": "Yoosuf",
-  "description": "Helping startups and enterprises build AI automation and AI-first products that scale.",
+  "description": "Systems architect and AI engineer helping startups and enterprises build reliable AI automation, LLM/RAG products, and scalable software.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "background_color": "#ffffff",
-  "theme_color": "#1e1b4b",
+  "theme_color": "#ffffff",
+  "categories": ["business", "technology", "productivity"],
   "icons": [
     {
       "src": "/assets/images/icon-192.png",

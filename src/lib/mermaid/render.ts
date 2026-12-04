@@ -199,15 +199,59 @@ export function scheduleMermaidRender(): void {
   bootstrapRegistered = true
   watchSchemeChanges()
 
+  let idleId = 0
+  let timeoutId = 0
+  let observer: IntersectionObserver | null = null
+
+  const cancelPending = () => {
+    if (idleId && 'cancelIdleCallback' in window) {
+      ;(window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId)
+    }
+    if (timeoutId) window.clearTimeout(timeoutId)
+    idleId = 0
+    timeoutId = 0
+    observer?.disconnect()
+    observer = null
+  }
+
   const render = () => {
+    cancelPending()
     void renderMermaidDiagrams().catch(hideRenderFailure)
   }
 
-  // Render eagerly so the diagram does not depend on idle time, which can be
-  // postponed indefinitely on busy pages or constrained devices.
-  render()
-  document.addEventListener('DOMContentLoaded', render, { once: true })
+  const schedule = () => {
+    cancelPending()
+    prepareLegacyBlocks()
+    const found = targets()
+    if (found.length === 0) return
 
-  document.addEventListener('astro:page-load', render)
-  document.addEventListener('astro:before-swap', invalidateMermaidRender)
+    // Render when a diagram is near the viewport to avoid delaying visible content.
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) render()
+        },
+        { rootMargin: '300px 0px' },
+      )
+      found.forEach((target) => observer?.observe(target))
+    }
+
+    // Fallback for below-the-fold diagrams: render after the browser is idle.
+    if ('requestIdleCallback' in window) {
+      idleId = (
+        window as Window & {
+          requestIdleCallback: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number
+        }
+      ).requestIdleCallback(() => render(), { timeout: 2000 })
+    } else {
+      timeoutId = window.setTimeout(render, 1200)
+    }
+  }
+
+  document.addEventListener('astro:page-load', schedule)
+  document.addEventListener('astro:before-swap', () => {
+    cancelPending()
+    invalidateMermaidRender()
+  })
+  schedule()
 }

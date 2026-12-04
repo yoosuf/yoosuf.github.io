@@ -36,6 +36,8 @@ const {
   type = 'website',
 } = Astro.props
 const proseAttrs = stylex.attrs(shellStyles.prose)
+const pageUrl = new URL(canonical, SITE.url).href
+const breadcrumbId = `${pageUrl}#breadcrumb`
 ---
 
 <BaseLayout
@@ -44,11 +46,12 @@ const proseAttrs = stylex.attrs(shellStyles.prose)
   canonical={canonical}
   pageType={pageType}
   mainEntity={mainEntity}
+  breadcrumb={breadcrumbId}
   type={type}
   jsonLd={jsonLd}
 >
   <article {...stylex.attrs(pageStyles.page, pageStyles.container)}>
-      <Breadcrumbs items={[{ label: title }]} baseUrl={SITE.url} />
+      <Breadcrumbs id={breadcrumbId} items={[{ label: title }]} baseUrl={SITE.url} />
 
       <header {...stylex.attrs(pageStyles.header)}>
         <h1 {...stylex.attrs(pageStyles.title)}>{title}</h1>

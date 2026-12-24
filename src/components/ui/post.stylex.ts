@@ -165,6 +165,74 @@ export const postStyles = stylex.create({
     paddingInlineStart: 0,
   },
 
+  authorCard: {
+    alignItems: 'flex-start',
+    backgroundColor: colors.wash,
+    borderColor: colors.border,
+    borderRadius: '0.75rem',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    display: 'flex',
+    flexDirection: { default: 'column', '@media (min-width: 34rem)': 'row' },
+    gap: '1rem',
+    marginBlockStart: space['8'],
+    maxWidth: '46rem',
+    padding: space['6'],
+  },
+
+  authorCardAvatar: {
+    blockSize: '3.25rem',
+    borderRadius: '999px',
+    flexShrink: 0,
+    inlineSize: '3.25rem',
+    objectFit: 'cover',
+  },
+
+  authorCardBody: {
+    minWidth: 0,
+  },
+
+  authorCardKicker: {
+    color: colors.textFaint,
+    fontSize: '0.7rem',
+    fontWeight: weights.semibold,
+    letterSpacing: '0.1em',
+    marginBlock: '0 0.25rem',
+    textTransform: 'uppercase',
+  },
+
+  authorCardName: {
+    color: colors.text,
+    fontSize: '1rem',
+    fontWeight: weights.semibold,
+    lineHeight: lineHeights.snug,
+    marginBlock: 0,
+  },
+
+  authorCardBio: {
+    color: colors.textDim,
+    fontSize: '0.875rem',
+    lineHeight: 1.6,
+    marginBlock: '0.375rem 0',
+  },
+
+  authorCardLinks: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    fontSize: '0.8125rem',
+    gap: '0.25rem 1rem',
+    marginBlockStart: '0.5rem',
+  },
+
+  authorCardLink: {
+    color: colors.accent,
+    overflowWrap: 'anywhere',
+    textDecorationLine: 'none',
+    ':hover': {
+      textDecorationLine: 'underline',
+    },
+  },
+
   related: {
     borderBlockStartColor: colors.border,
     borderBlockStartStyle: 'solid',

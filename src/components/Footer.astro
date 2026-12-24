@@ -68,7 +68,22 @@ const GROUPS = [
     </div>
 
     <div {...stylex.attrs(footerStyles.bottom)}>
-      <p {...stylex.attrs(footerStyles.copyright)}>© 2007–{year} {SITE.title}.</p>
+      <div {...stylex.attrs(footerStyles.author)}>
+        <img
+          {...stylex.attrs(footerStyles.authorAvatar)}
+          src={SITE.logo}
+          alt=""
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        />
+        <p {...stylex.attrs(footerStyles.copyright)}>
+          © 2007–{year} <strong {...stylex.attrs(footerStyles.authorName)}>{SITE.author}</strong>,
+          Systems Architect ·{' '}
+          <a href={SITE.url} {...stylex.attrs(footerStyles.siteUri)}>{SITE.url}</a>
+        </p>
+      </div>
       <nav aria-label="Legal and feed links">
         <ul {...stylex.attrs(footerStyles.utilityList)}>
           {FOOTER_LINKS.utility.map((link) => (

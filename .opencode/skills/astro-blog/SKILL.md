@@ -98,9 +98,16 @@ column is narrow on phones, and left-to-right diagrams often become wide, tiny, 
 on horizontal scrolling. Use `LR`/`RL` only when the horizontal relationship is the point,
 and keep any subgraphs compact enough to read at mobile widths.
 
+## Social card (required for new posts)
+
+Give every new post a dedicated OG / Twitter card rather than the site-wide
+fallback. Load the `og-images` skill and follow its workflow: add an entry to
+`scripts/og-images.json`, render with `node scripts/generate-og-image.mjs --slug
+<slug>`, verify with `--probe`, and set `heroImage` / `heroAlt` in front matter.
+
 ## Verification workflow (always do this)
 
-1. Write or edit the post in `src/content/blog/`.
+1. Write or edit the post in `src/content/blog/` and generate its social card (see above).
 2. Run `npx tsc --noEmit` — must be clean.
 3. Run `npm run build` — must finish with no errors or warnings.
 4. Optionally `npm run dev` and check the post renders at its permalink; wide

@@ -308,6 +308,27 @@ const faqJsonLd =
         </footer>
       )}
 
+      <aside {...stylex.attrs(postStyles.authorCard)} aria-label="About the author">
+        <img
+          {...stylex.attrs(postStyles.authorCardAvatar)}
+          src={SITE.logo}
+          alt=""
+          width="52"
+          height="52"
+          loading="lazy"
+          decoding="async"
+        />
+        <div {...stylex.attrs(postStyles.authorCardBody)}>
+          <p {...stylex.attrs(postStyles.authorCardKicker)}>About the author</p>
+          <p {...stylex.attrs(postStyles.authorCardName)}>{author} · Systems Architect</p>
+          <p {...stylex.attrs(postStyles.authorCardBio)}>{SITE.description}</p>
+          <p {...stylex.attrs(postStyles.authorCardLinks)}>
+            <a href="/yoosuf/" {...stylex.attrs(postStyles.authorCardLink)}>Read more by {author}</a>
+            <a href={SITE.url} {...stylex.attrs(postStyles.authorCardLink)}>{SITE.url}</a>
+          </p>
+        </div>
+      </aside>
+
       {related.length > 0 && (
         <section {...stylex.attrs(postStyles.related)} aria-labelledby="related-heading">
           <h2 id="related-heading" {...stylex.attrs(postStyles.relatedHeading)}>

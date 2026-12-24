@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "what-is-a-git-worktree",
+    "kicker": "Engineering · AI & Tech",
+    "title": "What Is a Git Worktree?",
+    "highlight": "Git Worktree?",
+    "subtitle": "One repository. Multiple branches. Separate folders for humans and AI agents.",
+    "motif": "worktree",
+    "output": "public/assets/images/og/what-is-a-git-worktree.png",
+    "alt": "What Is a Git Worktree? One repository with multiple linked worktree checkouts for parallel human and AI agent work."
+  },
+  {
+    "slug": "the-language-humans-find-hard-just-got-cheaper",
+    "kicker": "AI & Tech · Engineering",
+    "title": "The Language Humans Find Hard Just Got Cheaper",
+    "highlight": "Just Got Cheaper",
+    "subtitle": "AI agents changed the economics of rewriting the slow parts.",
+    "motif": "compile",
+    "output": "public/assets/images/og/the-language-humans-find-hard-just-got-cheaper.png",
+    "alt": "The Language Humans Find Hard Just Got Cheaper — AI agents make performance-critical rewrites affordable."
+  },
+  {
+    "slug": "stop-hiring-people-just-write-code",
+    "kicker": "AI & Tech · Engineering",
+    "title": "Stop Hiring People Just to Write Code",
+    "highlight": "Just to Write Code",
+    "subtitle": "Coding is getting cheaper. Systems thinking is getting scarcer.",
+    "motif": "graph",
+    "output": "public/assets/images/og/stop-hiring-people-just-write-code.png",
+    "alt": "Stop Hiring People Just to Write Code — systems thinking matters more than raw code output in the AI era."
+  },
+  {
+    "slug": "the-line-by-line-code-review-is-dead",
+    "kicker": "AI & Tech · Engineering",
+    "title": "The Line-by-Line Code Review Is Dead",
+    "highlight": "Is Dead",
+    "subtitle": "Risk-based verification when agents generate more code than teams can read.",
+    "motif": "diff",
+    "output": "public/assets/images/og/the-line-by-line-code-review-is-dead.png",
+    "alt": "The Line-by-Line Code Review Is Dead — risk-based verification replaces line-by-line review for agent-generated code."
+  }
+]

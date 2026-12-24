@@ -113,11 +113,46 @@ export const footerStyles = stylex.create({
     paddingBlockStart: space['5'],
   },
 
+  author: {
+    alignItems: 'center',
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '0.625rem 0.75rem',
+    minWidth: 0,
+  },
+
+  authorAvatar: {
+    blockSize: '2.25rem',
+    borderRadius: '999px',
+    flexShrink: 0,
+    inlineSize: '2.25rem',
+    objectFit: 'cover',
+  },
+
+  authorName: {
+    color: colors.text,
+    fontWeight: weights.medium,
+  },
+
+  siteUri: {
+    color: colors.textDim,
+    overflowWrap: 'anywhere',
+    textDecorationLine: 'underline',
+    textDecorationThickness: 1,
+    textUnderlineOffset: 3,
+    transitionDuration: '0.15s',
+    transitionProperty: 'color',
+    ':hover': {
+      color: colors.text,
+    },
+  },
+
   copyright: {
     color: colors.textDim,
     fontSize: '0.8125rem',
     lineHeight: 1.6,
     marginBlock: 0,
+    minWidth: 0,
   },
 
   utilityList: {

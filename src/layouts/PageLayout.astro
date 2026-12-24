@@ -37,7 +37,8 @@ const {
   type = 'website',
   showCta = true,
 } = Astro.props
-const proseAttrs = stylex.attrs(shellStyles.prose)
+const isContact = canonical === '/contact/'
+const contentAttrs = stylex.attrs(isContact ? shellStyles.contentWide : shellStyles.prose)
 const pageUrl = new URL(canonical, SITE.url).href
 const breadcrumbId = `${pageUrl}#breadcrumb`
 ---
@@ -60,7 +61,7 @@ const breadcrumbId = `${pageUrl}#breadcrumb`
         <h1 {...stylex.attrs(pageStyles.title)}>{title}</h1>
       </header>
 
-      <div {...proseAttrs}>
+      <div {...contentAttrs}>
         <slot />
       </div>
   </article>

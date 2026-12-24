@@ -56,4 +56,9 @@ export const shellStyles = stylex.create({
     marginBlockStart: space['10'],
     maxWidth: '46rem',
   },
+
+  contentWide: {
+    marginBlockStart: space['10'],
+    width: '100%',
+  },
 })

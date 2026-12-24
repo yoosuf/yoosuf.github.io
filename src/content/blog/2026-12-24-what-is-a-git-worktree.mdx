@@ -1,0 +1,244 @@
+---
+title: "What Is a Git Worktree?"
+seoTitle: "What Is a Git Worktree? Commands, Examples, and AI Agent Workflows"
+subTitle: "A Git worktree lets you check out multiple branches from one repository in separate folders at the same time — the cleanest way to keep human work and parallel AI agents from colliding."
+author: Yoosuf Mohamed
+date: 2026-12-24 08:00:00
+permalink: /blog/what-is-a-git-worktree
+published: true
+description: "What is a Git worktree? Learn how linked worktrees share one repository, the git worktree add, list, remove and prune commands, and why worktrees are the safest way to run parallel AI coding agents."
+categories: ["Engineering", "AI & Tech"]
+tags: ["Git", "Git Worktree", "AI Agents", "Developer Tools", "Productivity", "Software Engineering", "LLM"]
+---
+
+A **Git worktree** is a separate working directory attached to the same repository, with its own checked-out branch and its own files. A single Git repository can have one main worktree and any number of linked worktrees, all sharing the same commit history, so you can work on multiple branches at once without switching branches or cloning the project again.
+
+I used to think the normal way to handle parallel work in Git was to stash, switch branches, do the thing, switch back, pop the stash, and hope I didn't forget which half-finished thought lived where.
+
+It works. Kind of. It's also a great way to lose context, run the wrong tests on the wrong branch, or realise you just "quickly fixed" a production bug on top of an unfinished refactor.
+
+Git shipped a better answer in July 2015 with Git 2.5, and [GitHub's release write-up](https://blog.github.com/open-source/git/git-2-5-including-multiple-worktrees-and-triangular-workflows/) still reads like a description of the problem I had: one repository, several working trees, no syncing clones by hand. The funny part is that worktrees went from "nice power-user trick" to "I don't want to work without this" the moment AI coding agents entered my daily workflow.
+
+## The simple mental model
+
+A worktree is an extra desk in the same office. Same filing cabinet — commits, branches, remotes, the whole `.git` object database — but a different surface with its own branch checked out and its own files on disk.
+
+```mermaid
+flowchart TD
+    A["One Git repository (.git)"] --> B["Main worktree: main
+/Users/me/app"]
+    A --> C["Linked worktree: feature/billing-fix
+/Users/me/app-billing-fix"]
+    A --> D["Linked worktree: review/pr-482
+/Users/me/app-pr-482"]
+    B --> E["Own HEAD, index, files"]
+    C --> F["Own HEAD, index, files"]
+    D --> G["Own HEAD, index, files"]
+```
+
+That's the whole idea. The details matter, but the idea is refreshingly boring.
+
+## What happens under the hood
+
+The [official `git worktree` documentation](https://git-scm.com/docs/git-worktree) uses two terms worth knowing: your original checkout is the **main worktree**, and every additional directory you attach is a **linked worktree**. A linked worktree has a `.git` file rather than a `.git` directory, pointing back to the shared repository metadata. Linked worktrees share objects, refs, and remotes, but each has its own `HEAD`, index, and working files.
+
+You can inspect all attached checkouts at any time:
+
+```bash
+git worktree list
+```
+
+A typical output looks like this:
+
+```text
+/Users/me/app-main        2f4c1ab [main]
+/Users/me/app-billing-fix 9ad0e31 [feature/billing-fix]
+/Users/me/app-pr-482      7c3d8aa [review/pr-482]
+```
+
+`git worktree list --porcelain` gives a machine-readable version, and Git annotates entries with `locked` (protected from pruning or removal) and `prunable` (the directory is gone but the metadata isn't). That bookkeeping is why worktrees know about each other and won't casually step on one another.
+
+## Is a Git worktree the same as a clone, branch, or stash?
+
+No. A worktree is an extra working directory on the same repository, while a clone duplicates the repository, a branch is just a name pointing at commits, and a stash shelves uncommitted changes inside one directory. The distinction decides how much disk you use, how much setup you repeat, and whether two pieces of work can run simultaneously.
+
+| Mechanism | What it gives you | Shared Git history? | Best for |
+| --- | --- | --- | --- |
+| `git worktree` | Extra directory with its own branch and files | Yes, same `.git` objects | Parallel work, agent isolation, PR review |
+| `git clone` | A full second repository copy | No, separate until fetch/push | Another machine or a truly independent copy |
+| `git stash` | Shelved uncommitted changes | Same repo | A short interruption on one branch |
+| `git switch` / `checkout` | One branch at a time in one directory | Same repo | Sequential work on a single task |
+
+I like worktrees because they're a small, honest Git feature. They don't promise to solve team communication or bad architecture. They just solve the "I need two branches checked out at once" problem cleanly.
+
+## How do I create a Git worktree?
+
+Run `git worktree add` with a directory path and a branch name to check out an existing branch in a new directory, or add `-b` to create a new branch and a worktree in one step. If you leave the branch off entirely, Git creates a branch named after the last component of the path.
+
+```bash
+# existing branch, new directory
+git worktree add ../app-billing-fix feature/billing-fix
+
+# new branch from main, new directory (the one I use most)
+git worktree add -b feature/billing-fix ../app-billing-fix main
+
+# throwaway checkout at the current commit, no branch attached
+git worktree add --detach ../app-tests HEAD
+```
+
+That `--detach` form is underrated. [GitHub's Git 2.5 post](https://blog.github.com/open-source/git/git-2-5-including-multiple-worktrees-and-triangular-workflows/) gives the exact use case: run long-running tests on the current commit in one worktree while you keep developing in another. `--no-checkout` is there too if you want to configure a sparse checkout before files land on disk.
+
+## Can two worktrees check out the same branch?
+
+No. Git refuses to check out a branch that is already checked out in another worktree, because commits made in one would leave the other out of sync. `--force` overrides that guard, but the normal move when you want the same commit in two places is `git worktree add --detach <path> HEAD`, which gives the second directory a detached `HEAD` instead of a branch.
+
+That constraint sounds annoying until you've seen what it prevents. Two people — or two agents — quietly committing to "the same" branch from different directories is exactly how you end up with mysterious resets and lost work.
+
+## How do I remove a Git worktree?
+
+Use `git worktree remove <path>` when a linked worktree is done, and `git worktree prune` to clear stale metadata if you deleted a worktree directory manually. Removing a worktree deletes that working directory, not the branch or its commits — those stay in the shared repository until you delete the branch.
+
+```bash
+git worktree remove ../app-billing-fix
+git worktree prune
+```
+
+If a worktree lives on a network mount or you want to stop cleanup scripts from touching it, `git worktree lock <path>` protects it and `git worktree unlock <path>` releases it. This also shows up in agent tooling: [Claude Code's worktrees guide](https://code.claude.com/docs/en/worktrees) notes that it takes a `git worktree lock` while an agent session is running so concurrent cleanup can't yank the directory away.
+
+## A workflow that feels calm
+
+My usual setup looks like this:
+
+```bash
+# keep the main repo as a clean base
+cd ~/Workspace/app
+
+# create a worktree for focused work
+git worktree add -b fix/payment-retry ../app-payment-retry main
+
+# work there
+cd ../app-payment-retry
+npm install
+npm test
+```
+
+I put worktrees next to the main repo with a name that says what the directory is for:
+
+```text
+~/Workspace/app
+~/Workspace/app-payment-retry
+~/Workspace/app-pr-482-review
+~/Workspace/app-agent-docs
+```
+
+The naming matters more than people think. When an agent is involved, "tmp-final-2" is not a name. It's a future incident.
+
+A few habits make worktrees pleasant:
+
+- **Keep one worktree boring.** I like having a clean `main` worktree that I don't use for experiments.
+- **Use one purpose per worktree.** Bug fix, PR review, spike, docs cleanup. Small and obvious.
+- **Install dependencies per worktree.** They share Git history, not `node_modules` or a virtualenv.
+- **Run different ports.** If the app uses port 3000 in one worktree, use 3001 in another.
+- **Delete finished worktrees.** Old worktrees pile up like old browser tabs.
+
+## Why are Git worktrees the best fit for AI coding agents?
+
+Worktrees give each agent its own branch and its own directory inside the same repository, so parallel agents can edit, build, and test without overwriting each other's files or forcing you to stash and switch branches between runs. That's why agentic tooling has converged on them as the isolation primitive rather than inventing something new.
+
+Look at how [Claude Code's worktrees guide](https://code.claude.com/docs/en/worktrees) implements it. `claude --worktree <name>` creates a linked worktree under `.claude/worktrees/<name>` on a new `worktree-<name>` branch. More interesting than the flag is the enforcement: while a session is isolated in a worktree, Claude Code blocks `Edit`, `Write`, and `NotebookEdit` calls aimed at the main checkout, blocks Bash commands whose working directory resolves to the main checkout, and blocks git redirects through `git -C`, `--git-dir`, `GIT_DIR`, or `GIT_WORK_TREE`. There's also `isolation: worktree` for subagents, and `.worktreeinclude` to carry gitignored files like `.env` into fresh checkouts.
+
+That's a real boundary, not a polite suggestion. And [Claude Code's parallel agents comparison](https://code.claude.com/docs/en/agents) puts it plainly: worktrees give each session a separate git checkout so parallel sessions each edit their own copy of the files.
+
+### Parallel agents, parallel branches
+
+Say I want three things done at once:
+
+- agent A fixes a failing test
+- agent B drafts a docs update
+- I review a risky PR manually
+
+With worktrees, that's normal:
+
+```bash
+git worktree add -b fix/tests ../app-agent-tests main
+git worktree add -b docs/worktree-post ../app-agent-docs main
+git worktree add ../app-review-pr origin/some-pr-branch
+```
+
+Now each worker has a separate directory. No stash. No accidental branch switching. No "wait, which agent changed this file?" confusion.
+
+### Safer agent experiments
+
+Agents are fast, which is great. They're also very willing to edit files, which is why I like hard boundaries.
+
+A worktree gives an agent a bounded working area inside the same repo. If the experiment goes sideways, I can inspect the diff, remove the worktree, and move on. The blast radius is smaller than letting an agent roam around in the only copy of the project while I'm also trying to think.
+
+### Easier review and verification
+
+I often use one worktree for review while an agent works in another. Because the changes are isolated, I can run tests without contaminating my main workspace, and compare configurations side by side:
+
+```bash
+diff -u ../app-main/config.yml ../app-agent-tests/config.yml
+```
+
+Boring tools. Very effective.
+
+### Humans stay in the loop
+
+There's a tempting fantasy in the agentic era where you spin up a swarm of agents and go make coffee. In practice, the valuable part is still deciding what to delegate, what "done" means, and what needs a human eye. Worktrees let me run parallel tasks without giving up control. The agent gets speed. I get visibility.
+
+## A practical agent-friendly pattern
+
+If you're using coding agents heavily, this is a good starting point:
+
+```bash
+# 1. Create a dedicated worktree per task
+git worktree add -b agent/issue-1842 ../app-issue-1842 main
+
+# 2. Work only inside that directory
+cd ../app-issue-1842
+
+# 3. Run checks inside that worktree
+# (use your project's actual commands)
+npm test
+npm run build
+
+# 4. Review the diff from the same worktree
+git status
+git diff
+
+# 5. Remove it when merged
+cd ../app
+git worktree remove ../app-issue-1842
+```
+
+Task-based branch names like `agent/issue-1842` or `review/pr-482` make the intent obvious when you come back an hour later and your brain has already moved on. If your agent relies on `.env` or other gitignored local config, set up `.worktreeinclude` once instead of copying files by hand every time.
+
+## What are the limits of Git worktrees?
+
+Worktrees isolate files and branches, not your machine's runtime. Dependencies, ports, databases, caches, and background services can still collide, and Git's own docs still flag incomplete submodule support and advise against multiple checkouts of a superproject.
+
+The practical gotchas:
+
+- **Dependencies can duplicate.** Each worktree may need its own `node_modules`, virtualenv, build output, or local config. Disk space is cheap, but not free.
+- **Local services can clash.** Two dev servers can't both listen on port 3000. Same for test databases and workers.
+- **Shared state can still bite you.** If two worktrees point at the same local database, they aren't isolated. Use separate databases or containers when the task needs it.
+- **Editors can get confused.** Open the specific worktree folder, not the whole pile of folders, unless you know why you're doing that.
+- **Submodules need care.** The [official docs](https://git-scm.com/docs/git-worktree) still call multiple-checkout support experimental and note that submodule support is incomplete.
+- **You still need Git discipline.** Worktrees won't save you from vague commits, giant diffs, or merging code nobody understood.
+
+## When I don't bother
+
+I skip worktrees for tiny changes where I'm already on the right branch and I'll be done in five minutes.
+
+If the task is "fix a typo in README", I'm not building a small neighbourhood of directories for it. The point is to reduce friction, not to perform process.
+
+But the moment I need to review a PR while coding, reproduce a bug on another branch, or run an agent in parallel, I reach for a worktree. It's one of those tools that pays back the tiny learning cost almost immediately.
+
+## The takeaway
+
+A Git worktree lets you check out multiple branches from the same repository into multiple folders at the same time. Same repo, separate working directories, separate branches, much less context switching.
+
+In the agentic era, that matters because software work is becoming more parallel. You're not just switching between your own tasks. You might be coordinating humans, agents, reviews, tests, and quick fixes all against the same codebase, and the old one-folder-one-branch model wasn't built for that.
+
+When the work becomes parallel, your Git setup should too. My rule is simple: if two pieces of work need to happen at the same time, they deserve two worktrees.
